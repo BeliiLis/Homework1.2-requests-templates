@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ dish_name|title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #2c3e50; }
+        li { font-size: 18px; margin: 8px 0; }
+        .info { color: #7f8c8d; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>🍳 Рецепт: {{ dish_name|title }}</h1>
+    <p class="info">Количество порций: {{ servings }}</p>
+
+    <h2>Ингредиенты:</h2>
+    <ul>
+        {% for ingredient, amount in recipe.items %}
+            <li>{{ ingredient }}: {{ amount }}</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="/">🔙 На главную</a></p>
+</body>
+</html>
